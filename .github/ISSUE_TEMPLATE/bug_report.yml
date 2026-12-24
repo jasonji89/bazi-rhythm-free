@@ -1,0 +1,31 @@
+name: Bug report
+description: Errors, wrong output, page issues
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: v1.2
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options: [Windows, macOS, Linux, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: cmd
+    attributes:
+      label: Command run (please use a fictional birth date, not your real one)
+      render: shell
+      placeholder: python scripts/free_report.py --birthday 1990-06-15 --time 12:00 --gender female --longitude 121.47 --region "Shanghai, China" --out ./output
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / what did you expect
+    validations:
+      required: true

@@ -1,0 +1,44 @@
+name: Result check
+description: Tell us which years missed (do not include your birth date, time or real name)
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking! **Please do not post your birth date, birth time, real name or contact details.**
+        Just fill in the anonymous case id (shown at the top of `review.html` / `case_id` in `footprint.json`) and the years that missed.
+  - type: input
+    id: case_id
+    attributes:
+      label: Case id (optional)
+      placeholder: e.g. c4002ec5ae5f
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Overall match
+      options:
+        - Mostly matches
+        - Partly matches
+        - Mostly does not match
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Which years are off
+      description: e.g. wrongly flagged Bold Move, wrongly flagged Careful Step, missing high year, missing pressure year
+      placeholder: "e.g. 2018 was flagged Bold Move but was a bad year; 2015 was clearly a high year and is missing"
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: v1.2
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything else
+    validations:
+      required: false

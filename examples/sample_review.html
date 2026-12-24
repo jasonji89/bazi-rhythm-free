@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BaZi Rhythm Compass — 4303e6eece86</title>
+<style>
+:root{--bg:#0B1120;--card:#121C33;--card2:#182644;--line:#26365A;--txt:#E8EEF9;--muted:#93A6C8;
+--blue:#5AA9E6;--gold:#E9C46A;--green:#4CC9A0;--red:#E8837A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;padding:20px 14px 60px}
+.wrap{max-width:920px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px;color:var(--gold)}
+.sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 6px;color:var(--blue);border-left:3px solid var(--blue);padding-left:10px}
+.card h3{font-size:14px;margin:16px 0 8px;color:var(--gold)}
+.desc{color:var(--muted);font-size:13px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:14px}
+.box.hi{border-color:rgba(76,201,160,.45)}
+.box.lo{border-color:rgba(232,131,122,.45)}
+.box.mid{border-color:var(--line);background:rgba(255,255,255,.02)}
+.box .t{font-size:14px;font-weight:600;margin-bottom:8px}
+.box.hi .t{color:var(--green)} .box.lo .t{color:var(--red)} .box.mid .t{color:var(--muted)}
+.mid-bar{margin-top:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:10px 14px}
+.mid-bar summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.mid-bar .years{margin-top:10px}
+.mid-bar .y{color:var(--muted)}
+.years{display:flex;flex-wrap:wrap;gap:7px}
+.y{display:inline-block;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.box.hi .y{color:#9BE8D0;border-color:rgba(76,201,160,.3)}
+.box.lo .y{color:#F2B4AE;border-color:rgba(232,131,122,.3)}
+.by-dy{margin-top:12px;font-size:12px;color:var(--muted)}
+.by-dy div{padding:3px 0;border-top:1px dashed var(--line)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+button{cursor:pointer;border:none;border-radius:8px;padding:12px 20px;font-size:15px;font-weight:600;transition:.15s}
+.btn-ok{background:var(--green);color:#06241C}
+.btn-no{background:var(--red);color:#2B0A08}
+.btn-mini{background:var(--blue);color:#07172B;padding:8px 14px;font-size:13px}
+button:hover{filter:brightness(1.12)}
+.hidden{display:none}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.03);cursor:pointer;user-select:none}
+.chip.on{background:rgba(90,169,230,.25);border-color:var(--blue);color:#CFE9FF}
+input[type=text],textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:9px 11px;font-size:13px;font-family:inherit}
+textarea{min-height:64px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--gold);font-weight:600}
+.wave-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+@media(max-width:680px){.wave-grid{grid-template-columns:repeat(2,1fr)}}
+.wave{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:12px}
+.wave.up{border-color:rgba(76,201,160,.45)} .wave.dn{border-color:rgba(232,131,122,.45)}
+.wm{font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.wr{color:var(--muted);font-size:11px;margin:2px 0 5px;font-variant-numeric:tabular-nums}
+.wt{font-weight:600}.wave.up .wt{color:var(--green)}.wave.dn .wt{color:var(--red)}.wave.mid .wt{color:var(--muted)}
+.wb{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.wave-year{font-size:14px;color:var(--blue);font-weight:600;margin:16px 0 4px}
+.wave-tip{font-size:12px;color:var(--muted);margin:8px 0 18px}
+.tag-up{color:var(--green);font-weight:600}.tag-dn{color:var(--red);font-weight:600}.tag-flat{color:var(--muted)}
+.result{background:rgba(76,201,160,.12);border:1px solid var(--green);border-radius:9px;padding:14px;margin-top:14px}
+.result pre{white-space:pre-wrap;word-break:break-all;font-size:12px;color:var(--txt);background:rgba(0,0,0,.25);padding:10px;border-radius:6px;margin:10px 0 0}
+.foot{font-size:12px;color:var(--muted);margin-top:14px}
+.disclaimer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BaZi Rhythm Compass — Self-Check</h1>
+  <div class="sub">Case ID <code>4303e6eece86</code> &middot; Version 1.2-free-en &middot; Generated 2026-12-24 21:21:02</div>
+
+  <div class="card">
+    <h2>1. Compare with your own history</h2>
+    <p class="desc">Years below are ranked by Five-Phase structural balance within each 10-year luck pillar:
+    <strong>Bold Move</strong> = the two highest score tiers, <strong>Careful Step</strong> = the two lowest,
+    <strong>Steady Pace</strong> = the rest (keep the existing rhythm). Just check whether the overall
+    pattern matches your memory of easier vs. tighter periods; no line-by-line analysis needed.
+    This is a pacing signal, not a judgment of good or bad fortune, and predicts no specific events.</p>
+    <div class="grid">
+      <div class="box hi"><div class="t">&#9650; Bold Move (8 years)</div><div class="years" id="hiYears"></div><div class="by-dy" id="hiByDy"></div></div>
+      <div class="box lo"><div class="t">&#9660; Careful Step (5 years)</div><div class="years" id="loYears"></div><div class="by-dy" id="loByDy"></div></div>
+    </div>
+    <details class="mid-bar"><summary>&mdash; Steady Pace (12 years, click to expand)</summary><div class="years" id="midYears"></div></details>
+    <div class="btns">
+      <button class="btn-ok" id="btnOk">&#10003; Looks right</button>
+      <button class="btn-no" id="btnNo">&#10007; Some years are off</button>
+    </div>
+    <div id="okPanel" class="hidden">
+      <div class="result"><strong>Recorded: Looks right</strong>
+        <div class="foot">Copy or download this anonymous feedback for reconciliation with your Case ID and footprint. Birth data is never included.</div>
+        <div class="btns"><button class="btn-mini" id="copyOk">Copy feedback</button><button class="btn-mini" id="dlOk">Download JSON</button><button class="btn-mini" data-gowave>See next year's 12-month wave chart ↓</button></div>
+        <pre id="okJson"></pre></div>
+    </div>
+    <div id="noPanel" class="hidden">
+      <div class="card" style="background:var(--card2);margin:0">
+        <h3>Point out the years that do not fit (used for recalibration)</h3>
+        <div class="field"><label>Listed as Bold Move but does not fit (click years to select, multiple allowed)</label><div class="chips" id="hiChips"></div></div>
+        <div class="field"><label>Listed as Careful Step but does not fit (click years to select, multiple allowed)</label><div class="chips" id="loChips"></div></div>
+        <div class="field"><label>Missing years that should be Bold Move (Gregorian years, space or comma separated; may be blank)</label><input type="text" id="missHi" placeholder="e.g. 1998 2003 2015"></div>
+        <div class="field"><label>Missing years that should be Careful Step (may be blank)</label><input type="text" id="missLo" placeholder="e.g. 2009 2012"></div>
+        <div class="field"><label>One-line note (optional; no private details needed)</label><textarea id="note" placeholder="e.g. studies went well / a noticeable pullback"></textarea></div>
+        <div class="btns"><button class="btn-mini" id="submitNo">Generate correction feedback</button></div>
+      </div>
+      <div id="noResult" class="hidden">
+        <div class="result"><strong>Recorded: Year corrections</strong>
+          <div class="btns"><button class="btn-mini" id="copyNo">Copy feedback</button><button class="btn-mini" id="dlNo">Download JSON</button><button class="btn-mini" data-gowave>See next year's 12-month wave chart ↓</button></div>
+          <pre id="noJson"></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="waveSection">
+    <h2>2. Next year's 12-month wave chart (solar-term months)</h2>
+    <p class="desc">All 12 solar-term months shown with approximate Gregorian date ranges (`M1 Yin` begins
+    around Feb 4; +/- 1 day depending on exact solar-term handover). Monthly figures are a
+    same-formula extrapolation and are not yet calibrated against monthly feedback. Free Edition
+    opens next year's 12 months only; 5/10-year monthly outlooks and full analysis belong to the Full Edition.</p>
+    <div id="futureBody"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Scope and privacy</h2>
+    <p class="desc">This page runs entirely locally with zero network requests and zero external resources;
+    birth data never leaves your machine. Feedback contains only the anonymous Case ID and what you
+    actively select or type. Tiers are within-pillar relative rankings, not a life score, and predict
+    no specific events or amounts.</p>
+    <p class="disclaimer">For adults, for self-reflection and journaling only. Not fortune-telling and not
+    financial, medical, legal or relationship advice.</p>
+  </div>
+</div>
+<script>
+const D = {"case_id": "4303e6eece86", "ts": "2026-12-24 21:21:02", "version": "1.2-free-en", "seal_sha256": "926b5071cd807abd3385444e2e2f231c99eba242b3103be0ae7080c8733b7802", "highlights": [{"year": 2004, "ganzhi": "甲申", "ganzhi_en": "Jia Shen", "dayun": "己酉", "range": "2001–2010", "B": 0.7062}, {"year": 2005, "ganzhi": "乙酉", "ganzhi_en": "Yi You", "dayun": "己酉", "range": "2001–2010", "B": 0.7062}, {"year": 2010, "ganzhi": "庚寅", "ganzhi_en": "Geng Yin", "dayun": "己酉", "range": "2001–2010", "B": 0.7077}, {"year": 2011, "ganzhi": "辛卯", "ganzhi_en": "Xin Mao", "dayun": "戊申", "range": "2011–2020", "B": 0.7077}, {"year": 2014, "ganzhi": "甲午", "ganzhi_en": "Jia Wu", "dayun": "戊申", "range": "2011–2020", "B": 0.708}, {"year": 2022, "ganzhi": "壬寅", "ganzhi_en": "Ren Yin", "dayun": "丁未", "range": "2021–2030", "B": 0.6991}, {"year": 2023, "ganzhi": "癸卯", "ganzhi_en": "Gui Mao", "dayun": "丁未", "range": "2021–2030", "B": 0.6991}, {"year": 2024, "ganzhi": "甲辰", "ganzhi_en": "Jia Chen", "dayun": "丁未", "range": "2021–2030", "B": 0.7018}], "pressures": [{"year": 2001, "ganzhi": "辛巳", "ganzhi_en": "Xin Si", "dayun": "己酉", "range": "2001–2010", "B": 0.6961}, {"year": 2003, "ganzhi": "癸未", "ganzhi_en": "Gui Wei", "dayun": "己酉", "range": "2001–2010", "B": 0.6937}, {"year": 2007, "ganzhi": "丁亥", "ganzhi_en": "Ding Hai", "dayun": "己酉", "range": "2001–2010", "B": 0.6937}, {"year": 2013, "ganzhi": "癸巳", "ganzhi_en": "Gui Si", "dayun": "戊申", "range": "2011–2020", "B": 0.6937}, {"year": 2020, "ganzhi": "庚子", "ganzhi_en": "Geng Zi", "dayun": "戊申", "range": "2011–2020", "B": 0.6959}], "neutral": [{"year": 2002, "ganzhi": "壬午", "ganzhi_en": "Ren Wu", "dayun": "己酉", "range": "2001–2010", "B": 0.698}, {"year": 2006, "ganzhi": "丙戌", "ganzhi_en": "Bing Xu", "dayun": "己酉", "range": "2001–2010", "B": 0.6982}, {"year": 2008, "ganzhi": "戊子", "ganzhi_en": "Wu Zi", "dayun": "己酉", "range": "2001–2010", "B": 0.6973}, {"year": 2009, "ganzhi": "己丑", "ganzhi_en": "Ji Chou", "dayun": "己酉", "range": "2001–2010", "B": 0.7018}, {"year": 2012, "ganzhi": "壬辰", "ganzhi_en": "Ren Chen", "dayun": "戊申", "range": "2011–2020", "B": 0.698}, {"year": 2015, "ganzhi": "乙未", "ganzhi_en": "Yi Wei", "dayun": "戊申", "range": "2011–2020", "B": 0.7036}, {"year": 2016, "ganzhi": "丙申", "ganzhi_en": "Bing Shen", "dayun": "戊申", "range": "2011–2020", "B": 0.6965}, {"year": 2017, "ganzhi": "丁酉", "ganzhi_en": "Ding You", "dayun": "戊申", "range": "2011–2020", "B": 0.6965}, {"year": 2018, "ganzhi": "戊戌", "ganzhi_en": "Wu Xu", "dayun": "戊申", "range": "2011–2020", "B": 0.7018}, {"year": 2019, "ganzhi": "己亥", "ganzhi_en": "Ji Hai", "dayun": "戊申", "range": "2011–2020", "B": 0.6973}, {"year": 2021, "ganzhi": "辛丑", "ganzhi_en": "Xin Chou", "dayun": "丁未", "range": "2021–2030", "B": 0.6942}, {"year": 2025, "ganzhi": "乙巳", "ganzhi_en": "Yi Si", "dayun": "丁未", "range": "2021–2030", "B": 0.6974}], "future": [{"year": 2027, "ganzhi": "丁未", "ganzhi_en": "Ding Wei", "up": [{"month": 3, "month_label": "M3 Chen", "ganzhi": "甲辰", "B": 0.6749}, {"month": 1, "month_label": "M1 Yin", "ganzhi": "壬寅", "B": 0.6725}, {"month": 2, "month_label": "M2 Mao", "ganzhi": "癸卯", "B": 0.6725}], "down": [{"month": 6, "month_label": "M6 Wei", "ganzhi": "丁未", "B": 0.6611}, {"month": 11, "month_label": "M11 Zi", "ganzhi": "壬子", "B": 0.6612}], "months": [{"month": 1, "month_label": "M1 Yin", "ganzhi": "壬寅", "B": 0.6725, "tag": "Bold Move", "range": "02-04~03-05"}, {"month": 2, "month_label": "M2 Mao", "ganzhi": "癸卯", "B": 0.6725, "tag": "Bold Move", "range": "03-06~04-04"}, {"month": 3, "month_label": "M3 Chen", "ganzhi": "甲辰", "B": 0.6749, "tag": "Bold Move", "range": "04-05~05-05"}, {"month": 4, "month_label": "M4 Si", "ganzhi": "乙巳", "B": 0.6706, "tag": "Steady Pace", "range": "05-06~06-05"}, {"month": 5, "month_label": "M5 Wu", "ganzhi": "丙午", "B": 0.6654, "tag": "Steady Pace", "range": "06-06~07-06"}, {"month": 6, "month_label": "M6 Wei", "ganzhi": "丁未", "B": 0.6611, "tag": "Careful Step", "range": "07-07~08-07"}, {"month": 7, "month_label": "M7 Shen", "ganzhi": "戊申", "B": 0.6675, "tag": "Steady Pace", "range": "08-08~09-07"}, {"month": 8, "month_label": "M8 You", "ganzhi": "己酉", "B": 0.6675, "tag": "Steady Pace", "range": "09-08~10-07"}, {"month": 9, "month_label": "M9 Xu", "ganzhi": "庚戌", "B": 0.6678, "tag": "Steady Pace", "range": "10-08~11-06"}, {"month": 10, "month_label": "M10 Hai", "ganzhi": "辛亥", "B": 0.6635, "tag": "Steady Pace", "range": "11-07~12-06"}, {"month": 11, "month_label": "M11 Zi", "ganzhi": "壬子", "B": 0.6612, "tag": "Careful Step", "range": "12-07~next 01-05"}, {"month": 12, "month_label": "M12 Chou", "ganzhi": "癸丑", "B": 0.6654, "tag": "Steady Pace", "range": "next 01-06~02-03"}], "advice": "Bold Move: relatively open window; land what is already prepared rather than starting big. Careful Step: external pressure elevated; postpone major decisions and limit exposure."}]};
+const $ = id => document.getElementById(id);
+function renderYears(el, list){
+  el.innerHTML = list.map(x => '<span class="y">'+x.year+'</span>').join('');
+}
+function renderByDy(el, list, cls){
+  const g = {};
+  list.forEach(x => { (g[x.dayun+' '+x.range] = g[x.dayun+' '+x.range] || []).push(x.year); });
+  el.innerHTML = Object.keys(g).map(k => '<div><span class="'+cls+'">'+k+'</span>: '+g[k].join(', ')+'</div>').join('');
+}
+renderYears($('hiYears'), D.highlights);
+renderYears($('loYears'), D.pressures);
+renderYears($('midYears'), D.neutral || []);
+renderByDy($('hiByDy'), D.highlights, 'tag-up');
+renderByDy($('loByDy'), D.pressures, 'tag-dn');
+const waveCls = { 'Bold Move':'up', 'Careful Step':'dn', 'Steady Pace':'mid' };
+const waveSym = { 'Bold Move':'▲', 'Careful Step':'▼', 'Steady Pace':'—' };
+$('futureBody').innerHTML = D.future.map(f =>
+  '<div class="wave-year">'+f.year+' '+f.ganzhi_en+' — 12-month wave</div>'+
+  '<div class="wave-grid">' +
+  (f.months || []).map(m => '<div class="wave '+(waveCls[m.tag]||'mid')+'">'+
+    '<div class="wm">'+m.month_label+' · '+m.ganzhi+'</div>'+
+    '<div class="wr">'+m.range+'</div>'+
+    '<div class="wt">'+waveSym[m.tag]+' '+m.tag+'</div>'+
+    '<div class="wb">B '+m.B.toFixed(4)+'</div></div>').join('') +
+  '</div><div class="wave-tip">'+f.advice+'</div>').join('');
+document.querySelectorAll('[data-gowave]').forEach(b => b.onclick = () =>
+  $('waveSection').scrollIntoView({behavior:'smooth', block:'start'}));
+
+function chips(el, list){
+  window['sel_'+el] = new Set();
+  $(el).innerHTML = list.map(x => '<span class="chip" data-y="'+x.year+'">'+x.year+'</span>').join('');
+  $(el).querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    c.classList.toggle('on');
+    const y = Number(c.dataset.y);
+    window['sel_'+el].has(y) ? window['sel_'+el].delete(y) : window['sel_'+el].add(y);
+  });
+}
+chips('hiChips', D.highlights);
+chips('loChips', D.pressures);
+
+function parseYears(s){
+  return (s||'').split(/[\s,;]+/).map(x=>Number(x)).filter(x=>x>=1900&&x<=2100);
+}
+function download(obj, name){
+  const blob = new Blob([JSON.stringify(obj,null,1)], {type:'application/json;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+}
+function copy(text){
+  if(navigator.clipboard) navigator.clipboard.writeText(text);
+  else {const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+}
+function baseFeedback(verdict){
+  return {case_id:D.case_id, created_at:D.ts, skill_version:D.version, verdict:verdict,
+          highlight_years:D.highlights.map(x=>x.year), pressure_years:D.pressures.map(x=>x.year),
+          privacy:'Contains no name, birth date, birthplace or raw input.'};
+}
+const okObj = baseFeedback('correct');
+$('okJson').textContent = JSON.stringify(okObj,null,1);
+$('btnOk').onclick = () => { $('okPanel').classList.remove('hidden'); $('noPanel').classList.add('hidden'); };
+$('btnNo').onclick = () => { $('noPanel').classList.remove('hidden'); $('okPanel').classList.add('hidden'); };
+$('copyOk').onclick = () => copy(JSON.stringify(okObj,null,1));
+$('dlOk').onclick = () => download(okObj, 'feedback_'+D.case_id+'.json');
+$('submitNo').onclick = () => {
+  const o = baseFeedback('partial_or_wrong');
+  o.wrong_highlights = [...window['sel_hiChips']].sort((a,b)=>a-b);
+  o.wrong_pressures = [...window['sel_loChips']].sort((a,b)=>a-b);
+  o.missed_highlights = parseYears($('missHi').value);
+  o.missed_pressures = parseYears($('missLo').value);
+  o.note = $('note').value.trim();
+  $('noJson').textContent = JSON.stringify(o,null,1);
+  $('noResult').classList.remove('hidden');
+};
+$('copyNo').onclick = () => copy($('noJson').textContent);
+$('dlNo').onclick = () => download(JSON.parse($('noJson').textContent), 'feedback_'+D.case_id+'.json');
+</script>
+</body>
+</html>
